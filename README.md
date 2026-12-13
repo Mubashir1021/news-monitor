@@ -8,7 +8,7 @@ An hourly news monitoring bot that scrapes [Dawn News](https://www.dawn.com/late
 
 ## The digest email
 
-![Dawn News Digest email](docs/digest-email.png)
+![Dawn News Digest email](docs/news-digest.png)
 
 Every hour you get one email: a keyword-alerts card at the top when a story matches, then the latest headlines with their published times and links to the full articles. The subject line names the keywords that matched, so you can spot important news from your inbox without opening the email.
 

@@ -1,0 +1,35 @@
+name: Dawn News Digest
+
+on:
+  schedule:
+    - cron: "0 * * * *"   # top of every hour (UTC)
+  workflow_dispatch:       # lets you run it manually from the Actions tab
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Create .env from secrets
+        run: |
+          cat > .env <<'EOF'
+          NEWS_URL_DAWN_NEWS=${{ secrets.NEWS_URL_DAWN_NEWS }}
+          EMAIL_SENDER=${{ secrets.EMAIL_SENDER }}
+          EMAIL_PASSWORD=${{ secrets.EMAIL_PASSWORD }}
+          EMAIL_RECEIVER=${{ secrets.EMAIL_RECEIVER }}
+          EOF
+
+      - name: Run the digest
+        run: |
+          mkdir -p data/logs
+          python main.py

@@ -5,7 +5,6 @@ from dotenv import load_dotenv
 load_dotenv()
 
 NEWS_URL_DAWN_NEWS = os.getenv("NEWS_URL_DAWN_NEWS")
-NEWS_URL_NEW_YORK_TIMES = os.getenv("NEWS_URL_NEW_YORK_TIMES")
 
 # Backward-compatible alias for older code that expects a single URL setting.
 NEWS_URL = NEWS_URL_DAWN_NEWS
